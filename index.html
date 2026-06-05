@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WishList — Save, Share & Shop Smarter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand: #5c4fdb;
+      --brand-dark: #3d32b0;
+      --brand-light: #ede9ff;
+      --accent: #f25c8b;
+      --accent2: #ffb347;
+      --bg: #0d0b1e;
+      --bg2: #12102a;
+      --bg3: #1a1840;
+      --surface: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.09);
+      --text: #f0eeff;
+      --muted: #9992c4;
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Satoshi', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── BG GRID ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(92,79,219,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(92,79,219,0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 3rem;
+      background: rgba(13,11,30,0.75);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Clash Display', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 36px; height: 36px;
+      background: var(--brand);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-ghost {
+      padding: 8px 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--muted);
+      background: transparent;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--brand); color: var(--text); }
+    .btn-primary {
+      padding: 8px 22px;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--brand-dark); transform: translateY(-1px); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 3rem 4rem;
+      gap: 4rem;
+    }
+    .hero-left { flex: 1; max-width: 560px; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(92,79,219,0.15);
+      border: 1px solid rgba(92,79,219,0.4);
+      color: #a99ef5;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 40px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge span { width: 7px; height: 7px; background: var(--brand); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.75)} }
+    .hero h1 {
+      font-family: 'Clash Display', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 .accent { color: var(--brand); }
+    .hero h1 .accent2 { color: var(--accent); }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+      max-width: 440px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .btn-big {
+      padding: 13px 30px;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-big:hover { background: var(--brand-dark); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(92,79,219,0.35); }
+    .btn-big-outline {
+      padding: 13px 30px;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-big-outline:hover { border-color: var(--brand); }
+    .hero-stats { display: flex; gap: 2rem; }
+    .stat { display: flex; flex-direction: column; gap: 2px; }
+    .stat-num { font-family: 'Clash Display', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--text); }
+    .stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+
+    /* hero right — login card */
+    .hero-right {
+      flex: 0 0 400px;
+    }
+    .login-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.25rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .login-card::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(92,79,219,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .login-card h2 {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .login-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
+    .social-row { display: flex; gap: 8px; margin-bottom: 1.25rem; }
+    .social-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .social-btn:hover { border-color: var(--brand); color: var(--text); background: rgba(92,79,219,0.1); }
+    .divider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 1rem 0;
+    }
+    .divider-row::before, .divider-row::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .divider-row span { font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+    .field { margin-bottom: 0.9rem; }
+    .field label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; letter-spacing: 0.03em; text-transform: uppercase; }
+    .field-wrap { position: relative; }
+    .field-wrap i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 15px; pointer-events: none; }
+    .field-wrap input {
+      width: 100%;
+      padding: 10px 12px 10px 36px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: 'Satoshi', sans-serif;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field-wrap input::placeholder { color: rgba(153,146,196,0.5); }
+    .field-wrap input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(92,79,219,0.18); }
+    .toggle-eye { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--muted); font-size: 14px; background: none; border: none; padding: 0; }
+    .opts-row { display: flex; justify-content: space-between; align-items: center; margin: 0.5rem 0 1.1rem; }
+    .remember { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); cursor: pointer; }
+    .remember input[type=checkbox] { accent-color: var(--brand); width: 14px; height: 14px; }
+    .forgot-link { font-size: 0.8rem; color: var(--brand); text-decoration: none; font-weight: 600; }
+    .forgot-link:hover { text-decoration: underline; }
+    .btn-login {
+      width: 100%;
+      padding: 11px;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Satoshi', sans-serif;
+      transition: background 0.2s, transform 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-login:hover { background: var(--brand-dark); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(92,79,219,0.35); }
+    .btn-login:active { transform: scale(0.98); }
+    .signup-note { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 1rem; }
+    .signup-note a { color: var(--brand); font-weight: 600; text-decoration: none; }
+    .signup-note a:hover { text-decoration: underline; }
+
+    /* toast */
+    .toast {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      background: var(--brand);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(92,79,219,0.4);
+      animation: slideUp 0.3s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    /* ─── FEATURES ─── */
+    .features-section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 3rem;
+      text-align: center;
+    }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Clash Display', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+    .section-sub { font-size: 1rem; color: var(--muted); max-width: 520px; margin: 0 auto 3.5rem; line-height: 1.75; }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .feat-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      text-align: left;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .feat-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .feat-card:hover { border-color: var(--brand); transform: translateY(-4px); }
+    .feat-card:hover::before { opacity: 1; }
+    .feat-card.c1::before { background: radial-gradient(circle, rgba(92,79,219,0.2) 0%, transparent 70%); }
+    .feat-card.c2::before { background: radial-gradient(circle, rgba(242,92,139,0.2) 0%, transparent 70%); }
+    .feat-card.c3::before { background: radial-gradient(circle, rgba(255,179,71,0.2) 0%, transparent 70%); }
+    .feat-card.c4::before { background: radial-gradient(circle, rgba(92,219,179,0.2) 0%, transparent 70%); }
+    .feat-card.c5::before { background: radial-gradient(circle, rgba(92,159,219,0.2) 0%, transparent 70%); }
+    .feat-card.c6::before { background: radial-gradient(circle, rgba(219,92,92,0.2) 0%, transparent 70%); }
+    .feat-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 1rem;
+    }
+    .icon-purple { background: rgba(92,79,219,0.18); color: #a99ef5; }
+    .icon-pink   { background: rgba(242,92,139,0.18); color: #f77faa; }
+    .icon-amber  { background: rgba(255,179,71,0.18); color: #ffb347; }
+    .icon-teal   { background: rgba(92,219,179,0.18); color: #5cdbb3; }
+    .icon-blue   { background: rgba(92,159,219,0.18); color: #5c9fdb; }
+    .icon-red    { background: rgba(219,92,92,0.18); color: #db5c5c; }
+    .feat-card h3 { font-family: 'Clash Display', sans-serif; font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text); }
+    .feat-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+    /* ─── HOW IT WORKS ─── */
+    .how-section {
+      position: relative; z-index: 1;
+      padding: 5rem 3rem;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .steps-row {
+      display: flex;
+      gap: 0;
+      max-width: 900px;
+      margin: 3rem auto 0;
+      position: relative;
+    }
+    .steps-row::before {
+      content: '';
+      position: absolute;
+      top: 26px; left: 10%;
+      width: 80%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--brand), var(--accent));
+      opacity: 0.3;
+    }
+    .step { flex: 1; text-align: center; padding: 0 1rem; }
+    .step-num {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Clash Display', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0 auto 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .step h4 { font-family: 'Clash Display', sans-serif; font-size: 0.95rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .step p { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+    /* ─── MODULES ─── */
+    .modules-section {
+      position: relative; z-index: 1;
+      padding: 6rem 3rem;
+      text-align: center;
+    }
+    .modules-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      max-width: 820px;
+      margin: 2.5rem auto 0;
+    }
+    .module-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .module-pill:hover { border-color: var(--brand); background: rgba(92,79,219,0.1); }
+    .module-pill i { color: var(--brand); font-size: 14px; }
+
+    /* ─── CTA ─── */
+    .cta-section {
+      position: relative; z-index: 1;
+      padding: 6rem 3rem;
+      text-align: center;
+    }
+    .cta-box {
+      max-width: 640px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, rgba(92,79,219,0.15) 0%, rgba(242,92,139,0.08) 100%);
+      border: 1px solid rgba(92,79,219,0.3);
+      border-radius: 24px;
+      padding: 3.5rem 3rem;
+    }
+    .cta-box h2 { font-family: 'Clash Display', sans-serif; font-size: 2rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .cta-box p { color: var(--muted); margin-bottom: 2rem; font-size: 0.95rem; line-height: 1.7; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative; z-index: 1;
+      padding: 2rem 3rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    footer p { font-size: 0.8rem; color: var(--muted); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.8rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero { flex-direction: column; align-items: flex-start; padding: 7rem 1.5rem 3rem; }
+      .hero-right { flex: none; width: 100%; }
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .features-section, .how-section, .modules-section, .cta-section { padding: 4rem 1.5rem; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+      .steps-row { flex-direction: column; gap: 2rem; }
+      .steps-row::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">❤️</div>
+      WishList
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#modules">Modules</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#login" class="btn-ghost">Sign in</a>
+      <a href="#login" class="btn-primary">Get started free</a>
+    </div>
+  </nav>
+
+  <!-- HERO + LOGIN -->
+  <section class="hero">
+    <div class="hero-left fade-in">
+      <div class="hero-badge">
+        <span></span> Now with Price Drop Alerts
+      </div>
+      <h1>
+        Shop smarter.<br>
+        <span class="accent">Wishlist</span> better.<br>
+        <span class="accent2">Share</span> freely.
+      </h1>
+      <p class="hero-sub">
+        Create and manage multiple wishlists, get notified on price & stock drops,
+        share with friends, and move items to cart in one tap.
+      </p>
+      <div class="hero-actions">
+        <a href="#login" class="btn-big">
+          <i class="fa-solid fa-heart"></i> Start for free
+        </a>
+        <a href="#features" class="btn-big-outline">
+          <i class="fa-solid fa-play"></i> See how it works
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">12K+</span><span class="stat-label">Active users</span></div>
+        <div class="stat"><span class="stat-num">3.5M</span><span class="stat-label">Items saved</span></div>
+        <div class="stat"><span class="stat-num">98%</span><span class="stat-label">Satisfaction</span></div>
+      </div>
+    </div>
+
+    <!-- LOGIN CARD -->
+    <div class="hero-right fade-in" id="login" style="transition-delay:0.15s">
+      <div class="login-card">
+        <h2>Welcome back 👋</h2>
+        <p>Sign in to access your wishlists and alerts</p>
+
+        <div class="social-row">
+          <button class="social-btn" onclick="handleSocial('Google')">
+            <svg width="15" height="15" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Google
+          </button>
+          <button class="social-btn" onclick="handleSocial('GitHub')">
+            <i class="fa-brands fa-github"></i> GitHub
+          </button>
+          <button class="social-btn" onclick="handleSocial('Facebook')">
+            <i class="fa-brands fa-facebook" style="color:#1877f2"></i> Facebook
+          </button>
+        </div>
+
+        <div class="divider-row"><span>or continue with email</span></div>
+
+        <div class="field">
+          <label>Email address</label>
+          <div class="field-wrap">
+            <i class="fa-regular fa-envelope"></i>
+            <input type="email" id="email" placeholder="you@example.com" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Password</label>
+          <div class="field-wrap">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="pwd" placeholder="Enter your password" />
+            <button class="toggle-eye" onclick="togglePwd()" id="eyeBtn" title="Show/hide password">
+              <i class="fa-regular fa-eye" id="eyeIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="opts-row">
+          <label class="remember">
+            <input type="checkbox" id="rememberMe" /> Remember me for 30 days
+          </label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <button class="btn-login" onclick="handleLogin()" id="loginBtn">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign in
+        </button>
+
+        <p class="signup-note">
+          New here? <a href="#">Create a free account &rarr;</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section" id="features">
+    <div class="section-label">Everything you need</div>
+    <h2 class="section-title fade-in">Powerful features for<br>smarter shopping</h2>
+    <p class="section-sub fade-in">All the tools to track, manage and share your desired products in one beautiful place.</p>
+    <div class="features-grid">
+      <div class="feat-card c1 fade-in">
+        <div class="feat-icon icon-purple"><i class="fa-solid fa-list-ul"></i></div>
+        <h3>Multiple Wishlists</h3>
+        <p>Create separate lists for birthdays, travel gear, home decor, and more. Keep it all organized effortlessly.</p>
+      </div>
+      <div class="feat-card c2 fade-in" style="transition-delay:0.07s">
+        <div class="feat-icon icon-pink"><i class="fa-solid fa-tag"></i></div>
+        <h3>Price Drop Alerts</h3>
+        <p>Set a target price and get notified the moment an item drops. Never pay full price again.</p>
+      </div>
+      <div class="feat-card c3 fade-in" style="transition-delay:0.14s">
+        <div class="feat-icon icon-amber"><i class="fa-solid fa-box-open"></i></div>
+        <h3>Stock Alerts</h3>
+        <p>Items going out of stock? We'll ping you instantly so you never miss a limited product.</p>
+      </div>
+      <div class="feat-card c4 fade-in" style="transition-delay:0.21s">
+        <div class="feat-icon icon-teal"><i class="fa-solid fa-share-nodes"></i></div>
+        <h3>Share with Anyone</h3>
+        <p>Generate a shareable link for your wishlist. Perfect for gift ideas or group shopping.</p>
+      </div>
+      <div class="feat-card c5 fade-in" style="transition-delay:0.28s">
+        <div class="feat-icon icon-blue"><i class="fa-solid fa-cart-arrow-down"></i></div>
+        <h3>Move to Cart</h3>
+        <p>When you're ready to buy, move items straight to your cart in a single click.</p>
+      </div>
+      <div class="feat-card c6 fade-in" style="transition-delay:0.35s">
+        <div class="feat-icon icon-red"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Admin Panel</h3>
+        <p>Full admin dashboard to manage users, items, notifications, and analytics in one place.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section" id="how">
+    <div style="text-align:center">
+      <div class="section-label">Simple setup</div>
+      <h2 class="section-title fade-in">How it works</h2>
+      <p class="section-sub fade-in">Get started in under 2 minutes — no credit card needed.</p>
+    </div>
+    <div class="steps-row">
+      <div class="step fade-in">
+        <div class="step-num">1</div>
+        <h4>Create an account</h4>
+        <p>Sign up with email or social login. Fast and completely free.</p>
+      </div>
+      <div class="step fade-in" style="transition-delay:0.1s">
+        <div class="step-num">2</div>
+        <h4>Build your lists</h4>
+        <p>Add items from any store. Create multiple lists by category or occasion.</p>
+      </div>
+      <div class="step fade-in" style="transition-delay:0.2s">
+        <div class="step-num">3</div>
+        <h4>Set alerts</h4>
+        <p>Choose price targets and stock preferences. We'll track it for you.</p>
+      </div>
+      <div class="step fade-in" style="transition-delay:0.3s">
+        <div class="step-num">4</div>
+        <h4>Shop & share</h4>
+        <p>Share your list or move items to cart when you're ready to buy.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULES -->
+  <section class="modules-section" id="modules">
+    <div class="section-label">10+ Modules</div>
+    <h2 class="section-title fade-in">Built with all required modules</h2>
+    <p class="section-sub fade-in">Every module from Problem 306 is implemented and ready to explore.</p>
+    <div class="modules-grid">
+      <div class="module-pill"><i class="fa-solid fa-list-check"></i> Wishlist Create</div>
+      <div class="module-pill"><i class="fa-solid fa-plus"></i> Item Add</div>
+      <div class="module-pill"><i class="fa-solid fa-layer-group"></i> Multiple Lists</div>
+      <div class="module-pill"><i class="fa-solid fa-link"></i> Share Link</div>
+      <div class="module-pill"><i class="fa-solid fa-tag"></i> Price Alert</div>
+      <div class="module-pill"><i class="fa-solid fa-box"></i> Stock Alert</div>
+      <div class="module-pill"><i class="fa-solid fa-cart-arrow-down"></i> Cart Move</div>
+      <div class="module-pill"><i class="fa-solid fa-clock-rotate-left"></i> History</div>
+      <div class="module-pill"><i class="fa-solid fa-bell"></i> Notifications</div>
+      <div class="module-pill"><i class="fa-solid fa-user-shield"></i> Admin Panel</div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-box fade-in">
+      <h2>Ready to shop smarter?</h2>
+      <p>Join thousands of shoppers who save money and time with WishList.</p>
+      <a href="#login" class="btn-big" style="display:inline-flex; margin:0 auto;">
+        <i class="fa-solid fa-heart"></i> Create free account
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 WishList App · Problem 306 Project</p>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+      <a href="#">GitHub</a>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMsg">Done!</span>
+  </div>
+
+  <script>
+    // ── Scroll fade-in
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    fadeEls.forEach(el => observer.observe(el));
+
+    // ── Password toggle
+    function togglePwd() {
+      const pwd = document.getElementById('pwd');
+      const icon = document.getElementById('eyeIcon');
+      if (pwd.type === 'password') {
+        pwd.type = 'text';
+        icon.className = 'fa-regular fa-eye-slash';
+      } else {
+        pwd.type = 'password';
+        icon.className = 'fa-regular fa-eye';
+      }
+    }
+
+    // ── Toast helper
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.style.display = 'flex';
+      setTimeout(() => { t.style.display = 'none'; }, 3000);
+    }
+
+    // ── Login handler
+    function handleLogin() {
+      const email = document.getElementById('email').value.trim();
+      const pwd = document.getElementById('pwd').value;
+      const btn = document.getElementById('loginBtn');
+
+      if (!email || !pwd) {
+        showToast('⚠️ Please fill in all fields');
+        return;
+      }
+      if (!/\S+@\S+\.\S+/.test(email)) {
+        showToast('⚠️ Enter a valid email address');
+        return;
+      }
+
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Signing in…';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Signed in!';
+        btn.style.background = '#1a7a4a';
+        showToast('✅ Welcome back! Redirecting…');
+        setTimeout(() => {
+          btn.innerHTML = '<i class="fa-solid fa-arrow-right-to-bracket"></i> Sign in';
+          btn.style.background = '';
+          btn.disabled = false;
+        }, 3000);
+      }, 1800);
+    }
+
+    // ── Social login handler
+    function handleSocial(provider) {
+      showToast(`🔗 Connecting with ${provider}…`);
+    }
+
+    // ── Enter key submits login
+    ['email','pwd'].forEach(id => {
+      document.getElementById(id).addEventListener('keydown', e => {
+        if (e.key === 'Enter') handleLogin();
+      });
+    });
+  </script>
+</body>
+</html>
